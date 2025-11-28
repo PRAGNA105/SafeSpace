@@ -6,8 +6,14 @@ require('dotenv').config();
 const app = express();
 
 // Middleware
-app.use(cors());
+const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+app.use(cors({
+  origin: corsOrigin,
+  credentials: true
+}));
 app.use(express.json());
+
+console.log(`🔒 CORS enabled for: ${corsOrigin}`);
 
 // Twilio Configuration
 const accountSid = process.env.TWILIO_ACCOUNT_SID;
@@ -607,7 +613,7 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 5001;
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log('═══════════════════════════════════════════════════');
   console.log(`✅ SafeSpace Backend Server Running`);
   console.log(`📡 Server: http://localhost:${PORT}`);
